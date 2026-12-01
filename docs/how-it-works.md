@@ -31,7 +31,7 @@ With `handle_exceptions=False`, no handler is registered and `error_builder` is 
 
 ## 4. Wrapping `app.openapi`
 
-`app.openapi` is replaced with a function that calls the one the app had before, patches the schema it returns, and stores it in `app.openapi_schema`. A custom `app.openapi` assigned before the call keeps running, with its caching. The patch runs every time the schema is generated, and the steps below are that patch.
+`app.openapi` is replaced with a function that calls the one the app had before, patches the schema it returns, and stores it in `app.openapi_schema`. A custom `app.openapi` assigned before the call keeps running, with its caching. The patch runs every time the schema is generated, and the steps below are that patch. A schema served from a cache, the same object the patch already returned, is returned as it is, with any change made to it since.
 
 ## 5. Removing FastAPI's 422
 
