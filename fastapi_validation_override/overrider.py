@@ -376,8 +376,15 @@ def override_validation_error(
         _resolve_validation_ref if error_model is None else partial(_resolve_model_ref, model=error_model)
     )
 
+    patched: dict[str, Any] | None = None
+
     def custom_openapi() -> dict[str, Any]:
+        nonlocal patched
         schema = original_openapi()
+        if schema is patched:
+            # Served from a cache: already patched, and changes made to it since are not ours to undo
+            app.openapi_schema = schema
+            return schema
         operations = _remove_fastapi_422_responses(schema)
         if error_model is not None:
             # Before the model is registered, so its names don't collide with components about to go
@@ -385,8 +392,8 @@ def override_validation_error(
         _document_validation_responses(
             schema, operations, target_code, merge_target_response, resolve_component, media_type
         )
-        app.openapi_schema = schema
-        return app.openapi_schema
+        app.openapi_schema = patched = schema
+        return schema
 
     app.openapi = custom_openapi  # type: ignore[method-assign]  # ty: ignore[invalid-assignment]
     app.state._validation_overridden = True

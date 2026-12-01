@@ -1,3 +1,4 @@
+from copy import deepcopy
 from typing import Any
 
 import pytest
@@ -369,3 +370,26 @@ def test_builder_that_cant_take_the_request_and_the_exception_is_rejected(builde
         override_validation_error(app, error_builder=builder)
 
     assert not getattr(app.state, "_validation_overridden", False)
+
+
+def test_schema_is_stable_when_wrapper_changes_model_component() -> None:
+    app = FastAPI()
+
+    @app.post("/items")
+    async def create_item(item: Item) -> None: ...
+
+    override_validation_error(app, error_builder=build_envelope)
+    wrapped = app.openapi
+
+    def changing_openapi() -> dict[str, Any]:
+        schema = wrapped()
+        schema["components"]["schemas"]["ErrorEnvelope"]["description"] = "Custom"
+        return schema
+
+    app.openapi = changing_openapi  # type: ignore[method-assign]
+
+    first = deepcopy(app.openapi())
+    second = app.openapi()
+
+    assert second == first
+    assert not any(name.startswith("FastAPIValidationOverride_") for name in second["components"]["schemas"])
