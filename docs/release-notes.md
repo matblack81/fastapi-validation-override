@@ -6,6 +6,10 @@
 
 * 🐛 Fix the cached OpenAPI schema being patched again on every call. PR [#141](https://github.com/matblack81/fastapi-validation-override/pull/141) by [@matblack81](https://github.com/matblack81).
 
+### Docs
+
+* 📝 Document that a cached OpenAPI schema is not patched again. PR [#146](https://github.com/matblack81/fastapi-validation-override/pull/146) by [@matblack81](https://github.com/matblack81).
+
 ### Internal
 
 * ⬆ Bump opentelemetry-api from 1.45.1 to 1.45.2. PR [#138](https://github.com/matblack81/fastapi-validation-override/pull/138) by [@dependabot[bot]](https://github.com/apps/dependabot).
