@@ -1410,3 +1410,66 @@ def test_independent_apps_do_not_share_component_schemas() -> None:
 
     assert "x-note" not in schema2["components"]["schemas"]["ValidationError"]
     assert "x-note" not in fastapi_openapi_utils.validation_error_definition
+
+
+def _change_validation_component(schema: dict[str, Any], name: str = "HTTPValidationError") -> dict[str, Any]:
+    schema["components"]["schemas"][name]["description"] = "Custom"
+    return schema
+
+
+def test_cached_schema_changed_after_patch_is_not_patched_again() -> None:
+    app = FastAPI()
+
+    @app.get("/items/{item_id}")
+    async def read(item_id: int) -> None: ...
+
+    override_validation_error(app, 400)
+    _change_validation_component(app.openapi())
+
+    first = deepcopy(app.openapi())
+    second = app.openapi()
+
+    assert second == first
+    assert "FastAPIValidationOverride_HTTPValidationError" not in second["components"]["schemas"]
+    assert second["components"]["schemas"]["HTTPValidationError"]["description"] == "Custom"
+    assert second["paths"]["/items/{item_id}"]["get"]["responses"]["400"]["content"]["application/json"]["schema"] == {
+        "$ref": "#/components/schemas/HTTPValidationError"
+    }
+
+
+def test_wrapper_assigned_after_call_changing_component_is_stable() -> None:
+    app = FastAPI()
+
+    @app.get("/items/{item_id}")
+    async def read(item_id: int) -> None: ...
+
+    override_validation_error(app, 400)
+    wrapped = app.openapi
+    app.openapi = lambda: _change_validation_component(wrapped())  # type: ignore[method-assign]
+
+    first = deepcopy(app.openapi())
+    second = app.openapi()
+
+    assert second == first
+    assert "FastAPIValidationOverride_HTTPValidationError" not in second["components"]["schemas"]
+
+
+def test_uncached_custom_openapi_is_still_patched_every_call() -> None:
+    app = FastAPI()
+
+    @app.get("/items/{item_id}")
+    async def read(item_id: int) -> None: ...
+
+    def fresh_openapi() -> dict[str, Any]:
+        return fastapi_openapi_utils.get_openapi(title=app.title, version=app.version, routes=app.routes)
+
+    app.openapi = fresh_openapi  # type: ignore[method-assign]
+    override_validation_error(app, 400)
+
+    first = app.openapi()
+    second = app.openapi()
+
+    assert second is not first
+    assert second == first
+    assert "422" not in second["paths"]["/items/{item_id}"]["get"]["responses"]
+    assert "400" in second["paths"]["/items/{item_id}"]["get"]["responses"]
