@@ -2,6 +2,8 @@
 
 ## Latest Changes
 
+## 1.3.3 (2026-12-02)
+
 ### Fixes
 
 * 🐛 Fix the cached OpenAPI schema being patched again on every call. PR [#141](https://github.com/matblack81/fastapi-validation-override/pull/141) by [@matblack81](https://github.com/matblack81).
