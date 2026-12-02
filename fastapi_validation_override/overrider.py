@@ -395,5 +395,5 @@ def override_validation_error(
         app.openapi_schema = patched = schema
         return schema
 
-    app.openapi = custom_openapi  # type: ignore[method-assign]  # ty: ignore[invalid-assignment]
+    app.openapi = custom_openapi  # type: ignore[method-assign]
     app.state._validation_overridden = True
