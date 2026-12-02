@@ -12,6 +12,7 @@
 
 ### Internal
 
+* ⬆ Bump the python-packages group across 1 directory with 8 updates. PR [#148](https://github.com/matblack81/fastapi-validation-override/pull/148) by [@dependabot[bot]](https://github.com/apps/dependabot).
 * ⬆️ Upgrade anyio and ty to unblock the pytest 9.2 and ty bumps. PR [#147](https://github.com/matblack81/fastapi-validation-override/pull/147) by [@matblack81](https://github.com/matblack81).
 * ⬆ Bump fastapi from 0.162.0 to 0.162.5. PR [#145](https://github.com/matblack81/fastapi-validation-override/pull/145) by [@dependabot[bot]](https://github.com/apps/dependabot).
 * ⬆ Bump annotated-doc from 0.0.5 to 0.0.6. PR [#144](https://github.com/matblack81/fastapi-validation-override/pull/144) by [@dependabot[bot]](https://github.com/apps/dependabot).
