@@ -2,6 +2,10 @@
 
 ## Latest Changes
 
+### Internal
+
+* ⬆ Bump pre-commit hooks. PR [#150](https://github.com/matblack81/fastapi-validation-override/pull/150) by [@matblack81](https://github.com/matblack81).
+
 ## 1.3.3 (2026-12-02)
 
 ### Fixes
