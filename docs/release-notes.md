@@ -4,6 +4,7 @@
 
 ### Internal
 
+* 🔧 Tolerate the OpenTelemetry deprecation warning from FastAPI 0.162.5 on Python 3.10. PR [#151](https://github.com/matblack81/fastapi-validation-override/pull/151) by [@matblack81](https://github.com/matblack81).
 * ⬆ Bump pre-commit hooks. PR [#150](https://github.com/matblack81/fastapi-validation-override/pull/150) by [@matblack81](https://github.com/matblack81).
 
 ## 1.3.3 (2026-12-02)
