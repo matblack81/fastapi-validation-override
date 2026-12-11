@@ -177,6 +177,11 @@ filterwarnings = [
     # and anyio isn't a dependency we declare or control the version of. Remove this once
     # the installed starlette no longer triggers the warning.
     "default:The anyio.abc.BlockingPortal alias is deprecated:DeprecationWarning",
+    # FastAPI <0.165.2 imports opentelemetry._logs, which opentelemetry-api >=1.46 deprecated.
+    # FastAPI fixed it in 0.165.2 (https://github.com/fastapi/fastapi/pull/16881), but FastAPI
+    # requires Python >=3.11 from 0.162.6, so on Python 3.10 the latest FastAPI is 0.162.5 and
+    # still triggers it. Remove this once Python 3.10 is no longer supported.
+    "default:The opentelemetry._logs module is deprecated:DeprecationWarning",
 ]
 testpaths = ["tests"]
 pythonpath = ["."]
