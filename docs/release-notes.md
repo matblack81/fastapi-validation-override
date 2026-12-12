@@ -2,6 +2,8 @@
 
 ## Latest Changes
 
+## 1.3.4 (2026-12-12)
+
 ### Internal
 
 * ⬆️ Upgrade FastAPI to 0.168.0, keeping 0.162.5 on Python 3.10. PR [#152](https://github.com/matblack81/fastapi-validation-override/pull/152) by [@matblack81](https://github.com/matblack81).
