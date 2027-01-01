@@ -2,6 +2,10 @@
 
 ## Latest Changes
 
+### Internal
+
+* ⬆️ Upgrade FastAPI to 0.170.9. PR [#156](https://github.com/matblack81/fastapi-validation-override/pull/156) by [@matblack81](https://github.com/matblack81).
+
 ## 1.3.4 (2026-12-12)
 
 ### Internal
